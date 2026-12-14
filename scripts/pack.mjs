@@ -1,39 +1,56 @@
-// Pack exactly the assets consumed by this game. Never scan the surrounding project.
-import { randomBytes, createCipheriv, createDecipheriv, createHash } from 'node:crypto'
-import { readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs'
-import { join, resolve, sep } from 'node:path'
+// Compile only the data used by the game. Do not copy model source files or credentials.
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync, renameSync } from 'node:fs'
+import { join } from 'node:path'
+import { gzipSync, gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
+import { MMDParser } from 'three/addons/libs/mmdparser.module.js'
+import { compileRider } from '../src/mesh.mjs'
+import { readScore } from '../src/midi.mjs'
 
 const root = process.env.RAIDEN_DIR
-const path = 'docs/ride.vh'
-const keyPath = resolve(process.argv[2] || '../紫电骑行-自用密钥.txt')
 assert(root, '请设置 RAIDEN_DIR 指向原始角色目录')
-assert(!keyPath.startsWith(process.cwd() + sep), '密钥必须保存在仓库以外')
 const manifest = readFileSync('tests/files.sha256.txt', 'utf8')
   .split(/\r?\n/)
   .filter((x) => /^[a-f0-9]{64} /.test(x))
 assert.equal(manifest.length, 12)
-const files = manifest.map((line) => {
-  const name = line.slice(65)
-  assert(!name.includes('..') && !name.startsWith('/'))
-  const bytes = readFileSync(join(root, name))
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), line.slice(0, 64), name)
-  return { name, bytes }
-})
-const index = Buffer.from(JSON.stringify(files.map((f) => [f.name, f.bytes.length])) + '\n')
-const body = Buffer.concat([index, ...files.map((f) => f.bytes)])
-if (!existsSync(keyPath)) {
-  writeFileSync(keyPath, randomBytes(32).toString('base64url') + '\n', { mode: 0o600, flag: 'wx' })
-}
-const key = Buffer.from(readFileSync(keyPath, 'utf8').trim(), 'base64url')
-assert.equal(key.length, 32)
-const iv = randomBytes(12)
-const cipher = createCipheriv('aes-256-gcm', key, iv)
-const bundle = Buffer.concat([iv, cipher.update(body), cipher.final(), cipher.getAuthTag()])
-writeFileSync(path + '.tmp', bundle)
-const disk = readFileSync(path + '.tmp')
-const check = createDecipheriv('aes-256-gcm', key, disk.subarray(0, 12))
-check.setAuthTag(disk.subarray(-16))
-assert(Buffer.concat([check.update(disk.subarray(12, -16)), check.final()]).equals(body))
+const files = new Map(
+  manifest.map((line) => {
+    const name = line.slice(65)
+    assert(!name.includes('..') && !name.startsWith('/'))
+    const bytes = readFileSync(join(root, name))
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), line.slice(0, 64), name)
+    return [name, bytes]
+  }),
+)
+const input = (name) => Uint8Array.from(files.get(name)).buffer
+const model = new MMDParser.Parser().parsePmx(input('雷电将军.pmx'), true)
+const { rig, buffers } = compileRider(model)
+const score = readScore(input('raiden_shogun_theme_arrangement.mid'))
+assert.deepEqual(
+  [
+    buffers.position.length / 3,
+    buffers.triangles.length / 3,
+    rig.bones.length,
+    rig.materials.length,
+    rig.morphs.length,
+    score.notes.length,
+  ],
+  [20614, 25517, 309, 23, 64, 1408],
+)
+const parts = new Map([
+  ['rig', Buffer.from(JSON.stringify(rig))],
+  ['notes', Buffer.from(JSON.stringify(score))],
+])
+for (const [name, attribute] of Object.entries(buffers)) parts.set(name, Buffer.from(attribute.buffer))
+for (const name of rig.textures) parts.set(name, files.get(name))
+const header = Buffer.from(
+  JSON.stringify(Array.from(parts, ([name, bytes]) => [name, bytes.length])) + '\n',
+)
+const raw = Buffer.concat([header, ...parts.values()])
+const pack = gzipSync(raw, { level: 9 })
+const path = 'docs/island.vh'
+writeFileSync(path + '.tmp', pack)
+assert(gunzipSync(readFileSync(path + '.tmp')).equals(raw))
 renameSync(path + '.tmp', path)
-console.log('已验证 12 项原始资源及解密结果。请在仓库外备份密钥。')
+console.log('Game data verified:', pack.length, 'bytes,', rig.textures.length, 'material maps')

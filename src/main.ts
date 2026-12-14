@@ -19,7 +19,10 @@ const progress = (n: number, txt: string) => {
   $('message').innerText = txt
 }
 async function run() {
-  await prepareAssets()
+  progress(5, '正在载入鸣樱岛…')
+  await prepareAssets((ratio) =>
+    progress(5 + ratio * 10, '正在载入鸣樱岛 · ' + Math.round(ratio * 100) + '%'),
+  )
   const canvas = $('scene') as HTMLCanvasElement
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
   renderer.shadowMap.type = T.PCFSoftShadowMap

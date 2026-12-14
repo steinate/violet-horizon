@@ -46,7 +46,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     os.chdir(ROOT / "docs")
     if not all((MODEL / name).is_file() for name in FILES):
-        print("未找到完整原始目录，请在页面选择自用密钥。")
+        print("未找到完整原始目录，自动使用游戏内置资源。")
     port = int(os.getenv("PORT", "5168"))
     for n in range(32):
         url = "http://127.0.0.1:%d/" % (port + n)

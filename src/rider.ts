@@ -1,33 +1,17 @@
-import { asset } from './assets'
+import { asset, riderData } from './assets'
 import * as T from 'three'
-import { MMDParser } from 'three/addons/libs/mmdparser.module.js'
+import { scale } from './mesh.mjs'
 import { V, Q, Y, X, TAU, PI, clamp, lerp, smooth, light, damp, cos, sin, min, max, abs } from './base'
-const scale = 0.083
-// PMX in right-handed coordinates, +Z forward. No resampling of mesh or weights.
 export async function character(root: T.Group) {
-  const a: any = new MMDParser.Parser().parsePmx(await asset('雷电将军.pmx'), true)
-  const g = new T.BufferGeometry(),
-    att = (arr: number[], n: number) => new T.Float32BufferAttribute(arr, n)
-  const pos = [],
-    norm = [],
-    uv = [],
-    bi = [],
-    bw = []
-  for (const v of a.vertices) {
-    pos.push(...v.position.map((x) => x * scale))
-    norm.push(...v.normal)
-    uv.push(...v.uv)
-    for (let i = 0; i < 4; i++) {
-      bi.push(v.skinIndices[i] ?? 0)
-      bw.push(v.skinWeights[i] ?? 0)
-    }
-  }
-  g.setAttribute('position', att(pos, 3))
-  g.setAttribute('normal', att(norm, 3))
-  g.setAttribute('uv', att(uv, 2))
-  g.setAttribute('skinIndex', new T.Uint16BufferAttribute(bi, 4))
-  g.setAttribute('skinWeight', att(bw, 4))
-  g.setIndex(a.faces.flatMap((f) => f.indices))
+  const { rig: a, buffers } = await riderData()
+  const g = new T.BufferGeometry()
+  const { position: pos, normal, uv, skinIndex, skinWeight, triangles } = buffers
+  g.setAttribute('position', new T.BufferAttribute(pos, 3))
+  g.setAttribute('normal', new T.BufferAttribute(normal, 3))
+  g.setAttribute('uv', new T.BufferAttribute(uv, 2))
+  g.setAttribute('skinIndex', new T.BufferAttribute(skinIndex, 4))
+  g.setAttribute('skinWeight', new T.BufferAttribute(skinWeight, 4))
+  g.setIndex(new T.BufferAttribute(triangles, 1))
   g.morphTargetsRelative = true
   g.morphAttributes.position = a.morphs.map((m) => {
     let attr = new T.BufferAttribute(new Float32Array(pos.length), 3)
@@ -384,8 +368,8 @@ export async function character(root: T.Group) {
     let p = V(),
       near = [10, 10],
       hits = [0, 0]
-    for (let i = 0; i < a.vertices.length; i++) {
-      const indices = a.vertices[i].skinIndices
+    for (let i = 0; i < pos.length / 3; i++) {
+      const indices = skinIndex.subarray(i * 4, i * 4 + 4)
       const part = indices.some((n) => n >= 120 && n <= 143)
         ? 0
         : indices.some((n) => n >= 257 && n <= 272)

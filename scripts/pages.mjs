@@ -1,6 +1,6 @@
-// Keep the separately sealed asset bundle across normal Vite rebuilds.
+// Keep the compiled asset bundle across normal Vite rebuilds.
 import { accessSync, cpSync, rmSync, copyFileSync } from 'node:fs'
-accessSync('docs/ride.vh')
+accessSync('docs/island.vh')
 rmSync('docs/assets', { recursive: true, force: true })
 cpSync('dist/assets', 'docs/assets', { recursive: true })
 copyFileSync('dist/index.html', 'docs/index.html')
