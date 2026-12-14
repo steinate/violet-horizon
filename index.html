@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#201a42" />
+    <title>紫电骑行 · Violet Horizon</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/game.css" />
+  </head>
+  <body>
+    <svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <path id="petal" d="M0-5Q-16-18 -7-36L0-31 7-36Q16-18 0-5Z" fill="currentColor" />
+        <symbol id="crest" viewBox="-50 -50 100 100">
+          <circle r="42" fill="none" stroke-width="1.3" />
+          <circle r="39" fill="none" stroke-dasharray="23 8" stroke-width=".75" />
+          <g stroke="none">
+            <use href="#petal" />
+            <use href="#petal" transform="rotate(72)" />
+            <use href="#petal" transform="rotate(144)" />
+            <use href="#petal" transform="rotate(216)" />
+            <use href="#petal" transform="rotate(288)" />
+            <circle r="3" fill="currentColor" />
+          </g>
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M8 4l12 8-12 8Z" fill="currentColor" /></symbol>
+        <symbol id="route" viewBox="0 0 24 24">
+          <path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15" />
+        </symbol>
+        <symbol id="tune" viewBox="0 0 24 24">
+          <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
+          <circle cx="9.5" cy="7" r="2.5" />
+          <circle cx="14.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="key" viewBox="0 0 24 24">
+          <rect x="1" y="5" width="22" height="14" rx="2" />
+          <path d="M5 9h1m3 0h1m4 0h1m3 0h1M5 12h1m3 0h1m4 0h1m3 0h1M8 15h8" />
+        </symbol>
+        <symbol id="cup" viewBox="0 0 24 24">
+          <path d="M6 3h12v5q0 7-6 8-6-1-6-8zM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 16v5m-5 0h10" />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M12 22Q4 14 4 10a8 8 0 1116 0q0 4-8 12z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </symbol>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
+          <circle cx="12" cy="13" r="4" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+        </symbol>
+        <symbol id="gem" viewBox="0 0 24 24">
+          <path d="M12 1l8 10-8 12-8-12ZM12 1v22M4 11h16" fill="#b594ec" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7" /></symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M2 9h5l6-5v16l-6-5H2zM16 8q4 4 0 8m3-11q7 7 0 14" />
+        </symbol>
+      </defs>
+    </svg>
+    <canvas id="scene"></canvas>
+    <div id="vignette"></div>
+    <main id="home" hidden>
+      <header>
+        <svg><use href="#crest" /></svg><span>鸣樱岛 <i></i> 骑行纪行</span>
+      </header>
+      <section id="title">
+        <div class="eyebrow"><b></b> V I O L E T &nbsp; H O R I Z O N <b></b></div>
+        <h1>紫电骑行</h1>
+        <div class="orn">
+          <i></i><svg><use href="#crest" /></svg><i></i>
+        </div>
+        <nav id="actions"></nav>
+      </section>
+      <footer>
+        <div>
+          <svg><use href="#pin" /></svg> 花见坂 <span>·</span> 樱花山道
+        </div>
+        <small>模型提供　miHoYo　 /　模型改造　观海</small>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div id="racebar" hidden></div>
+      <div id="trip">
+        <button id="cruise" data-do="cruise"><kbd>T</kbd> 漫游</button>
+        <button id="dash" data-do="dash"><kbd>E</kbd> 追风</button>
+        <button id="card" data-do="card"><kbd>P</kbd> 留影</button>
+        <button id="albumBtn" data-do="album"><kbd>J</kbd> 旅册</button>
+      </div>
+      <button id="mini" data-do="map">
+        <canvas id="radar" width="320" height="320"></canvas><span id="loc"></span>
+      </button>
+      <div id="task"></div>
+      <div id="top">
+        <div id="env"></div>
+        <button class="round" data-do="photo">
+          <svg><use href="#camera" /></svg></button
+        ><button class="round" data-do="pause">
+          <svg><use href="#pause" /></svg>
+        </button>
+      </div>
+      <div id="speed">
+        <strong id="km">00</strong> km/h
+        <aside id="meters"></aside>
+      </div>
+      <div id="stamina">
+        <div id="collect"></div>
+        <div id="charge"><div></div></div>
+        <small id="energy">冲刺体力</small>
+      </div>
+      <div id="hint">
+        <kbd>W</kbd> 踩踏　<kbd>A</kbd> <kbd>D</kbd> 转向　<kbd>Shift</kbd> 冲刺　<kbd>C</kbd> 视角　<kbd
+          >Esc</kbd
+        >
+        菜单
+      </div>
+      <div id="touch">
+        <div id="stick"><i></i></div>
+        <div id="pedals">
+          <button data-code="KeyS">刹车</button><button data-code="ShiftLeft">冲刺</button
+          ><button data-code="KeyW">踩踏</button>
+        </div>
+      </div>
+      <div id="count"></div>
+    </div>
+    <div id="photo" hidden>
+      <span>拖动环视　滚轮变焦　↑ ↓ 调整高度</span><button data-do="snap">保存照片</button
+      ><button data-do="back">退出拍照</button>
+    </div>
+    <div id="overlay" hidden><section id="panel"></section></div>
+    <div id="toast" hidden></div>
+    <div id="loading">
+      <svg><use href="#crest" /></svg>
+      <h2>紫电骑行</h2>
+      <p id="message" role="status">正在唤醒鸣樱岛…</p>
+      <form id="unlock" hidden autocomplete="off">
+        <input type="file" id="key-file" accept=".txt,text/plain" hidden />
+        <button type="button">选择密钥文件</button>
+        <div>
+          <input type="password" id="pass" aria-label="自用密钥" placeholder="粘贴密钥" spellcheck="false" autocomplete="off" />
+          <button type="submit">进入</button>
+        </div>
+        <small>仅在当前页面解密，密钥不会上传或保存</small>
+      </form>
+      <progress max="100" value="5"></progress>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+using deprecated parameters for the initialization function; pass a single object instead
+{
+  vertices: 20614,
+  triangles: 1064284,
+  bones: 309,
+  morphs: 64,
+  materials: 23,
+  handError: 2.7894008272968645e-16,
+  footError: 1.581383854035368e-16,
+  braidGap: 0.38107626308556364,
+  hemGap: 0.100256660540958,
+  sleeveGap: 0.15328118937518495,
+  modelTriangles: 25517,
+  fps: 60,
+  frame: 664,
+  calls: 295,
+  mode: 0,
+  s: 7.6256102375726025,
+  x: 0,
+  speed: 3.8628291763759073,
+  time: 3.3099999999999734,
+  dist: 7.924211703575819,
+  cp: 0,
+  view: 0,
+  page: 'game',
+  modal: '',
+  stamina: 100,
+  cruise: true,
+  run: false,
+  left: 0,
+  combo: 0,
+  ring: 0,
+  boost: 0,
+  points: 0,
+  hits: 0,
+  music: {
+    title: '雷电将军主题 · 钢琴编曲',
+    notes: 1408,
+    played: 29,
+    level: 0.08202783672166927,
+    duration: 177.27267999999998
+  },
+  album: 0
+}
+{
+  braid: 0.4349631433984192,
+  hem: 0.11892141986086854,
+  tyreIntersections: 0
+}
+tyre {
+  braid: 0.32229528074133046,
+  hem: 0.11769105960415038,
+  tyreIntersections: 0
+}
+ring 0 0 0 6
+tyre {
+  braid: 0.569818136748688,
+  hem: 0.12912010915313338,
+  tyreIntersections: 0
+}
+tyre {
+  braid: 0.6241711228361406,
+  hem: 0.1556587133461935,
+  tyreIntersections: 0
+}
+tyre {
+  braid: 0.6786695750535274,
+  hem: 0.15096381623185054,
+  tyreIntersections: 0
+}
+ring 1 0 1 11.858671633499192
+tyre {
+  braid: 0.6941749353142511,
+  hem: 0.20632974094624132,
+  tyreIntersections: 0
+}
+ring 2 1.5601685750181877 2 20.037775374099233
+tyre {
+  braid: 0.7125370326144506,
+  hem: 0.20402232663031158,
+  tyreIntersections: 0
+}
+tyre {
+  braid: 0.7221400141106853,
+  hem: 0.1979450051096147,
+  tyreIntersections: 0
+}
+ring 3 -1.5495401640529367 3 21
+tyre {
+  braid: 0.7014368089437374,
+  hem: 0.2209732742291172,
+  tyreIntersections: 0
+}
+tyre {
+  braid: 0.7277842579292477,
+  hem: 0.1955097221008325,
+  tyreIntersections: 0
+}
+ring 4 -0.021538549803494865 4 21
+tyre {
+  braid: 0.6984265455752394,
+  hem: 0.2124031812497107,
+  tyreIntersections: 0
+}
+tyre {
+  braid: 0.7106407437940583,
+  hem: 0.18663620296317715,
+  tyreIntersections: 0
+}
+ring 5 -1.5202372753454434 5 21
+tyre {
+  braid: 0.728293651154646,
+  hem: 0.22827998552153203,
+  tyreIntersections: 0
+}
+tyre {
+  braid: 0.6870970901674345,
+  hem: 0.1834456532614989,
+  tyreIntersections: 0
+}
+{
+  vertices: 20614,
+  triangles: 920260,
+  bones: 309,
+  morphs: 64,
+  materials: 23,
+  handError: 2.897767167584095e-16,
+  footError: 3.2957919968262575e-16,
+  braidGap: 0.734018042822271,
+  hemGap: 0.16052339892680556,
+  sleeveGap: 0.19849396690470636,
+  modelTriangles: 25517,
+  fps: 60,
+  frame: 2142,
+  calls: 292,
+  mode: 0,
+  s: 195.8310806075126,
+  x: 1.5493268944657395,
+  speed: 20.909999999999997,
+  time: 14.999999999999725,
+  dist: 199.65192112048692,
+  cp: 0,
+  view: 0,
+  page: 'game',
+  modal: '',
+  stamina: 100,
+  cruise: true,
+  run: false,
+  left: 0,
+  combo: 6,
+  ring: 6,
+  boost: 0,
+  points: 2580,
+  hits: 6,
+  music: {
+    title: '雷电将军主题 · 钢琴编曲',
+    notes: 1408,
+    played: 129,
+    level: 0.17126528391766388,
+    duration: 177.27267999999998
+  },
+  album: 1
+}
+{
+  braid: 0.7304053651993335,
+  hem: 0.1854815051110815,
+  tyreIntersections: 0
+}
+min gaps 0.3524267771177002 0.10004292309811136 0.15349279614809183 max errors 4.871083751574258e-16 5.155369359468229e-16
+{
+  vertices: 20614,
+  triangles: 950384,
+  bones: 309,
+  morphs: 64,
+  materials: 23,
+  handError: 2.2887833992611187e-16,
+  footError: 1.8619006149354548e-16,
+  braidGap: 0.1396834439801955,
+  hemGap: 0.10007693926987687,
+  sleeveGap: 0.13359526392763435,
+  modelTriangles: 25517,
+  fps: 60,
+  frame: 2412,
+  calls: 320,
+  mode: 0,
+  s: 220.24624936055625,
+  x: 0.019086716086144487,
+  speed: 0,
+  time: 17.249999999999897,
+  dist: 224.06823873188463,
+  cp: 0,
+  view: 0,
+  page: 'game',
+  modal: '',
+  stamina: 100,
+  cruise: false,
+  run: false,
+  left: 0,
+  combo: 6,
+  ring: 6,
+  boost: 0,
+  points: 2580,
+  hits: 6,
+  music: {
+    title: '雷电将军主题 · 钢琴编曲',
+    notes: 1408,
+    played: 148,
+    level: 0.07779313865207502,
+    duration: 177.27267999999998
+  },
+  album: 1
+}
+{
+  braid: 0.2484280082430029,
+  hem: 0.1207665765012858,
+  tyreIntersections: 0
+}
+using deprecated parameters for the initialization function; pass a single object instead

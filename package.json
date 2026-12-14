@@ -1,0 +1,20 @@
+{
+  "name": "violet-horizon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --base=./ && node scripts/pages.mjs",
+    "pack:assets": "node scripts/pack.mjs",
+    "start": "python3 serve.py",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "0.169.0",
+    "@dimforge/rapier3d-compat": "0.17.3"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "typescript": "5.8.3",
+    "@types/three": "0.169.0"
+  }
+}

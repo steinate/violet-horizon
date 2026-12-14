@@ -1,0 +1,51 @@
+using deprecated parameters for the initialization function; pass a single object instead
+frames [
+  60, 59, 60, 60, 60, 60, 60, 60, 60, 60,
+  60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+  60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+  60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+  60, 60
+] avg 59.976190476190474 worst hand foot IK 3.6506759942727966e-16 4.211628519682908e-16
+{
+  vertices: 20614,
+  triangles: 1417546,
+  bones: 309,
+  morphs: 64,
+  materials: 23,
+  handError: 2.498001805406602e-16,
+  footError: 1.2412670766236366e-16,
+  braidGap: 0.7614920235034509,
+  hemGap: 0.16893258798190214,
+  sleeveGap: 0.20715120395128778,
+  modelTriangles: 25517,
+  fps: 60,
+  frame: 5638,
+  calls: 411,
+  mode: 2,
+  s: 1440.1271609854666,
+  x: 0,
+  speed: 13.315263666936474,
+  time: 43.20999999999997,
+  dist: 496.5924351840997,
+  cp: 6,
+  view: 0,
+  page: 'game',
+  modal: 'result',
+  stamina: 23.078000000000053,
+  cruise: false,
+  run: false,
+  left: 0,
+  combo: 0,
+  ring: 0,
+  boost: 0,
+  points: 0,
+  hits: 0,
+  music: {
+    title: '雷电将军主题 · 钢琴编曲',
+    notes: 1408,
+    played: 379,
+    level: 0.11799387273779488,
+    duration: 177.27267999999998
+  },
+  album: 0
+}

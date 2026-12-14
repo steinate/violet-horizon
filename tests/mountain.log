@@ -1,0 +1,32 @@
+using deprecated parameters for the initialization function; pass a single object instead
+frames [
+  60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+  60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+  60, 60, 60, 60, 60, 60, 60, 60, 60, 60,
+  60, 60, 60, 60, 60, 60, 60, 60, 60, 59,
+  60, 60
+] avg 59.976190476190474 worst hand foot IK 3.152427400121712e-16 4.308824046522781e-16
+{
+  vertices: 20614,
+  triangles: 447842,
+  bones: 309,
+  morphs: 64,
+  materials: 23,
+  handError: 1.3877787807814457e-16,
+  footError: 2.423651445728339e-16,
+  modelTriangles: 25517,
+  fps: 60,
+  frame: 5842,
+  calls: 360,
+  mode: 2,
+  s: 1440.1271609854666,
+  x: 0,
+  speed: 13.315263666936474,
+  time: 43.20999999999997,
+  dist: 496.5924351840997,
+  cp: 6,
+  view: 0,
+  page: 'game',
+  modal: 'result',
+  stamina: 23.078000000000053
+}
